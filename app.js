@@ -1257,7 +1257,7 @@ function applyAdmin() {
     b.className = adminMode ? 'btn btn-admin-on' : 'btn btn-ghost';
     document.getElementById('postBtn').style.display = canEdit() ? 'inline-flex' : 'none';
     document.getElementById('kbAddBtn').style.display = canEdit() ? 'inline-flex' : 'none';
-    document.getElementById('tab-analytics').style.display = canEdit() ? 'flex' : 'none';
+    //document.getElementById('tab-analytics').style.display = canEdit() ? 'flex' : 'none';
     document.getElementById('admBtn').style.display = canSuper() ? 'inline-flex' : 'none';
     document.getElementById('trashBtn').style.display = canSuper() ? 'inline-flex' : 'none';
     if (canSuper() && typeof updateTrashBadge === 'function') updateTrashBadge();
