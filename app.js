@@ -1940,8 +1940,8 @@ function userOpenRecogModal() {
     document.getElementById('userRecogBody').value = '';
     document.getElementById('userRecogBodyEs').value = '';
     document.getElementById('userRecogBy').value = '';
-    if (titleEl) titleEl.textContent = 'Add Recognition';
-    if (saveEl) saveEl.textContent = 'Post Recognition';
+    if (titleEl) titleEl.textContent = 'Submit Recognition';
+    if (saveEl) saveEl.textContent = 'Submit';
     
     document.getElementById('userRecogOv').classList.add('open');
     setTimeout(() => document.getElementById('userRecogName').focus(), 80);
