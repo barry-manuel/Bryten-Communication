@@ -1931,6 +1931,22 @@ function openRecogModal(editId) {
     setTimeout(() => document.getElementById('recogName').focus(), 80);
 }
 
+function userOpenRecogModal() {
+    const titleEl = document.getElementById('userRecogModalTitle');
+    const saveEl = document.getElementById('userRecogSaveBtn');
+
+    document.getElementById('userRecogName').value = '';
+    document.getElementById('userRecogDept').value = '';
+    document.getElementById('userRecogBody').value = '';
+    document.getElementById('userRecogBodyEs').value = '';
+    document.getElementById('userRecogBy').value = '';
+    if (titleEl) titleEl.textContent = 'Add Recognition';
+    if (saveEl) saveEl.textContent = 'Post Recognition';
+    
+    document.getElementById('userRecogOv').classList.add('open');
+    setTimeout(() => document.getElementById('userRecogName').focus(), 80);
+}
+
 function editRecog(id) {
     if (!canEdit()) return;
     try {
