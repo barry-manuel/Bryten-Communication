@@ -675,6 +675,29 @@
                     <i class="ti ti-plus"></i> Add Recognition
                   </button>
                 </div>
+                <div id="recogUserAdd" style="display: block; margin-top: 12px">
+                  <button
+                    onclick="userOpenRecogModal()"
+                    style="
+                      width: 100%;
+                      background: var(--bryten-navy);
+                      color: var(--bryten-cream);
+                      border: none;
+                      border-radius: 7px;
+                      padding: 9px 14px;
+                      font-size: 12px;
+                      font-weight: 700;
+                      cursor: pointer;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 6px;
+                      transition: all 150ms;
+                    "
+                  >
+                    <i class="ti ti-plus"></i> Request Submission
+                  </button>
+                </div>
               </div>
               <!-- SHARE AN IDEA — NAVY / cream font -->
               <div class="sidebar-tile sidebar-tile-navy">
@@ -1126,6 +1149,92 @@
           >
             <i class="ti ti-heart"></i>
             <span id="recogSaveBtn">Post Recognition</span>
+          </button>
+        </div>
+      </div>
+    </div>
+       <!-- RECOGNITION WALL MODAL (User) -->
+    <div class="overlay" id="userRecogOv" style="z-index: 400">
+      <div class="modal" style="width: 540px">
+        <div class="mhdr">
+          <div
+            class="mtitle"
+            style="display: flex; align-items: center; gap: 8px"
+          >
+            <i class="ti ti-heart" style="color: var(--bryten-gold)"></i>
+            <span id="userRecogModalTitle">Add Recognition</span>
+          </div>
+          <button class="mclose" onclick="userCloseRecogModal()">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <div class="frow2">
+          <div>
+            <label class="flbl">Employee Name</label
+            ><input
+              class="finput"
+              type="text"
+              id="userRecogName"
+              placeholder="Full name"
+            />
+          </div>
+          <div>
+            <label class="flbl">Department / Community</label
+            ><input
+              class="finput"
+              type="text"
+              id="userRecogDept"
+              placeholder="e.g. Leasing, Phoenix"
+            />
+          </div>
+        </div>
+        <div class="frow">
+          <label class="flbl">Recognition Message (English)</label
+          ><textarea
+            class="finput"
+            id="userRecogBody"
+            placeholder="Share why this person deserves recognition…"
+            style="min-height: 88px"
+          ></textarea>
+        </div>
+        <div class="es-section">
+          <div class="es-section-hdr">
+            <i class="ti ti-language"></i
+            ><span>Spanish Translation (optional)</span>
+          </div>
+          <div class="es-section-note">
+            Leave blank and Spanish viewers will see the English version.
+          </div>
+          <div class="frow" style="margin-bottom: 0">
+            <label class="flbl">Mensaje en Espa&ntilde;ol</label
+            ><textarea
+              class="finput"
+              id="userRecogBodyEs"
+              placeholder="Comparte por qu&eacute; esta persona merece reconocimiento…"
+              style="min-height: 88px"
+            ></textarea>
+          </div>
+        </div>
+        <div class="frow">
+          <label class="flbl">Posted By (optional)</label
+          ><input
+            class="finput"
+            type="text"
+            id="userRecogBy"
+            placeholder="Your name or 'Bryten Leadership'"
+          />
+        </div>
+        <div class="mfoot">
+          <button class="btn btn-tertiary" onclick="userCloseRecogModal()">
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="userSaveRecognition()"
+            style="background: var(--bryten-navy)"
+          >
+            <i class="ti ti-heart"></i>
+            <span id="userRecogSaveBtn">Request Submission</span>
           </button>
         </div>
       </div>

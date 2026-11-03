@@ -1264,7 +1264,9 @@ function applyAdmin() {
     document.getElementById('anResetBtn').style.display = canSuper() ? 'inline-flex' : 'none';
     if (!canEdit() && document.getElementById('panel-analytics').classList.contains('on')) showPanel('home');
     const recogAdd = document.getElementById('recogAdminAdd');
+    const recogUserAdd = document.getElementById('recogUserAdd');
     if (recogAdd) recogAdd.style.display = canEdit() ? 'block' : 'none';
+    if (recogUserAdd) recogUserAdd.style.display = canEdit() ? 'none' : 'block';
 }
 
 function openAdm() {
@@ -1868,7 +1870,7 @@ async function renderAll() {
 }
 
 function initOverlayListeners() {
-    ['postOv', 'kbOv', 'loginOv', 'viewOv', 'admOv', 'trashOv', 'confirmOv', 'recogOv'].forEach(id => {
+    ['postOv', 'kbOv', 'loginOv', 'viewOv', 'admOv', 'trashOv', 'confirmOv', 'recogOv', 'userRecogOv'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', function (e) {
             if (e.target === this) {
@@ -1878,6 +1880,7 @@ function initOverlayListeners() {
                 else if (id === 'admOv') closeAdm();
                 else if (id === 'confirmOv') closeConfirm();
                 else if (id === 'recogOv') closeRecogModal();
+                else if (id === 'userRecogOv') userCloseRecogModal();
                 else this.classList.remove('open');
             }
         });
@@ -1961,6 +1964,29 @@ async function lsSetRecog(r) {
     }
 }
 
+async function lsUserSetRecog(r) {
+    try {
+        const response = await fetch('/api/spUserRecogCreate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ Title: String(r.name), RoleOrDept: r.dept, Body: r.body, BodyES: r.body_es, PostedBy: r.by, PostedDate: r.date })
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            console.log("Success! Created Recognition ID:", data.id);
+
+            return data;
+        } else {
+            console.error("Failed to add Recognition:", await response.text());
+        }
+    } catch (error) {
+        console.error("Network error:", error);
+    }
+}
+
 async function lsUpdateRecog(r) {
     try {
         const response = await fetch('/api/spRecogUpdate', {
@@ -2001,8 +2027,10 @@ function getRecogBody(r) {
 async function renderRecognitionWall() {
     const wall = document.getElementById('recognitionWall');
     const adminAdd = document.getElementById('recogAdminAdd');
+    const recogUserAdd = document.getElementById('recogUserAdd');
     if (!wall) return;
     if (adminAdd) adminAdd.style.display = canEdit() ? 'block' : 'none';
+    if (recogUserAdd) recogUserAdd.style.display = canEdit() ? 'none' : 'block';
     if (recogs && recogs.length) {
         wall.innerHTML = recogs.map(r => {
             const initials = r.Title ? r.Title.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : '?';
@@ -2020,7 +2048,12 @@ async function renderRecognitionWall() {
 }
 
 function closeRecogModal() {
-    document.getElementById('recogOv').classList.remove('open'); _editRecogId = null;
+    document.getElementById('recogOv').classList.remove('open'); 
+    _editRecogId = null;
+}
+
+function userCloseRecogModal() {
+    document.getElementById('userRecogOv').classList.remove('open');
 }
 
 async function saveRecognition() {
@@ -2050,6 +2083,28 @@ async function saveRecognition() {
     }
     recogs = await lsGetRecog();
     closeRecogModal();
+    await renderRecognitionWall();
+}
+
+async function userSaveRecognition() {
+    const name = document.getElementById('userRecogName').value.trim();
+    const dept = document.getElementById('userRecogDept').value.trim();
+    const body = document.getElementById('userRecogBody').value.trim();
+    const body_es = document.getElementById('userRecogBodyEs').value.trim();
+    const by = document.getElementById('userRecogBy').value.trim();
+    if (!name || !body) {
+        alert('Please fill in the employee name and recognition message.');
+        return;
+    }
+    // Add new recognition
+    const now = new Date();
+    const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const recog = { name, dept, body, body_es, by: by || 'Bryten Team', date };
+    trackEvent('recognition_submitted', { name });
+    await lsUserSetRecog(recog);
+
+    recogs = await lsGetRecog();
+    userCloseRecogModal();
     await renderRecognitionWall();
 }
 
